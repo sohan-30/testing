@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microland Readiness Test</title>
+</head>
+<body>
+  <main>
+    <h1>Microland Readiness Test</h1>
+    <form method="post">
+      <label for="prompt">Message</label>
+      <input id="prompt" name="prompt" type="text" value="{{ prompt }}" required>
+      <button type="submit">Send</button>
+    </form>
+
+    {% if error %}
+      <p role="alert">{{ error }}</p>
+    {% endif %}
+    {% if response %}
+      <section aria-live="polite">
+        <h2>Gemini response</h2>
+        <p>{{ response }}</p>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>
